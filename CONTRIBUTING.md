@@ -32,6 +32,7 @@ Useful directions while the project is early:
 - World configs, tide regression fixtures, and visualization polish
 - Docs: physics notes, benchmark protocol, examples
 
+See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) for the full roadmap.
 ### Write documentation
 
 Docs improvements are always useful — README clarity, `docs/physics.md`, docstrings, or short write-ups of world presets and scoring.
