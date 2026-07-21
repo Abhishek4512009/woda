@@ -207,6 +207,11 @@ Resolved for v0 (see [docs/physics.md](docs/physics.md)):
 See [docs/SETUP.md](docs/SETUP.md) for environment notes.  
 **Dependency (expected):** `swarmopt` (editable install from `~/code/swarmopt` during co-development).
 
+## License & contributing
+
+WODA is released under the [MIT License](LICENSE.md).  
+Contribution guidelines: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ---
 
 ## Status
