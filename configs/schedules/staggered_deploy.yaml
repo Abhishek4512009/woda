@@ -1,0 +1,4 @@
+# Staggered deploy schedule preset (times only; world is calm overlay).
+
+name: staggered_deploy
+times: [0.0, 5.0, 12.5, 30.0, 55.0]

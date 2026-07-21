@@ -6,3 +6,8 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+artifacts/
+*.png
+!docs/media/*.png
+.ruff_cache/
+.mplconfig/

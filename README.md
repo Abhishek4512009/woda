@@ -4,6 +4,19 @@ A **test environment and benchmark suite** for [SwarmOpt](https://github.com/Sio
 
 > **WODA** (working name): a world where **W**aves, **O**rbits, **D**ispersion, and **A**gents interact—not a closed-form benchmark function, but a dynamical search landscape.
 
+![WODA water world: cross-section of fluid layers with currents, plus 3D cutaway](docs/media/woda_water_world.png)
+
+*`spring_tide` as planned — distinct liquid layers (brine, thin channel, open ocean, syrup) with different tide currents in each. Fast channel jet vs slow syrup shear (drag ∝ ν); right panel is the same stack in 3D cutaway.*
+
+<details>
+<summary>Flat simulator view (2D domain)</summary>
+
+![WODA spring_tide ocean: viscosity zones with penny track and tide speed field](docs/media/woda_ocean_preview.png)
+
+*Left: viscosity map, tide quiver, and penny path on the 2D grid. Right: tide speed magnitude at mid-episode.*
+
+</details>
+
 ---
 
 ## Intent
@@ -102,15 +115,15 @@ Periods and phases are **known and reproducible** (seeded config), so benchmarks
 ## Project outline
 
 ### Phase 0 — Specification & fixtures
-- [ ] Formalize units, 2D domain bounds, penny sensing model
-- [ ] JSON/YAML **world configs** (moons, liquids, zones, deploy schedule)
-- [ ] Reference tide tables for regression tests (analytic spot-checks)
+- [x] Formalize units, 2D domain bounds, penny sensing model
+- [x] JSON/YAML **world configs** (moons, liquids, zones, deploy schedule)
+- [x] Reference tide tables for regression tests (analytic spot-checks)
 
 ### Phase 1 — Ocean simulator (no swarms)
-- [ ] Static viscosity zones on a grid or mesh
-- [ ] Superposed harmonic tide velocity field (8 components)
-- [ ] Passive tracer: “penny” advection + diffusion optional
-- [ ] Visualization hooks (field snapshots, tide phase dial)
+- [x] Static viscosity zones on a grid or mesh
+- [x] Superposed harmonic tide velocity field (8 components)
+- [x] Passive tracer: “penny” advection + diffusion optional
+- [x] Visualization hooks (field snapshots, tide phase dial)
 
 ### Phase 2 — Agent physics
 - [ ] Point-mass or kinematic swimmers with drag ∝ ν_local
@@ -176,11 +189,13 @@ WODA is a **downstream consumer** of SwarmOpt—not a fork. The adapter layer sh
 
 ## Open questions
 
-1. **2D vs 2.5D** — full shallow-water PDE, or kinematic tide + viscosity map?
-2. **Penny visibility** — always sensed, range-limited, or intermittent after drop?
-3. **Separation** — projection after update, penalty term, or Lagrangian multiplier?
-4. **Deploy semantics** — new particles naive, or inherit neighborhood best from prior wave?
-5. **Name** — keep **WODA** or rename before public benchmark release?
+Resolved for v0 (see [docs/physics.md](docs/physics.md)):
+
+1. **2D model** — kinematic tide + viscosity map (PDE deferred).
+2. **Penny visibility** — fully known to the objective after drop (range-limited later).
+3. **Separation** — soft projection after update (Phase 2).
+4. **Deploy semantics** — naive new particles (Phase 3); inheritance later.
+5. **Name** — keep **WODA** for now.
 
 ---
 
@@ -196,6 +211,12 @@ See [docs/SETUP.md](docs/SETUP.md) for environment notes.
 
 ## Status
 
-**Draft specification** — README and outline only; simulator and harness not yet implemented.
+**Phase 0–1 implemented** — world YAML schema, kinematic 8-moon tide field, viscosity zones, penny advection, sample runner, and analytic regression tests. SwarmOpt adapter and benchmark harness are next (Phases 2–4).
 
-Next step: lock Phase 0 world config schema and a minimal tide field on a 2D grid.
+```bash
+pip install -e ".[dev]"
+pytest -q
+python scripts/run_sample_world.py --world configs/worlds/calm.yaml
+```
+
+Next step: Phase 2 agent physics (`d_min`, drag ∝ ν) then Phase 3 SwarmOpt bridge.

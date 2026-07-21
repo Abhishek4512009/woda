@@ -1,0 +1,3 @@
+"""WODA — World Ocean Dynamics Arena."""
+
+__version__ = "0.1.0"
