@@ -5,7 +5,7 @@ Phase 0 locked defaults
 - Units: metres (m), seconds (s), kinematic viscosity m²/s.
 - Model: 2D kinematic tide field + static viscosity zones (not shallow-water PDE).
 - Sensing: penny position fully known to the objective (range-limited sensing later).
-- Separation / deploy semantics: deferred to Phase 2–3.
+- Suits (Phase 2): enact SwarmOpt intent under tide + drag ∝ ν; soft d_min.
 """
 
 from __future__ import annotations
@@ -144,6 +144,31 @@ class Episode:
 
 
 @dataclass(frozen=True)
+class AgentConfig:
+    """Suit parameters: drag scale, separation, boundaries, swim cap."""
+
+    n: int = 10
+    d_min: float = 1.0
+    nu_ref: float = 1.0e-6
+    boundaries: str = "clamp"  # clamp | wrap | no_flux
+    max_swim: float = 1.0
+
+    def __post_init__(self) -> None:
+        if self.n < 1:
+            raise ValueError("agents.n must be >= 1")
+        if self.d_min < 0:
+            raise ValueError("agents.d_min must be >= 0")
+        if self.nu_ref < 0:
+            raise ValueError("agents.nu_ref must be >= 0")
+        if self.max_swim < 0:
+            raise ValueError("agents.max_swim must be >= 0")
+        if self.boundaries not in {"clamp", "wrap", "no_flux"}:
+            raise ValueError(
+                f"agents.boundaries must be clamp|wrap|no_flux, got {self.boundaries!r}"
+            )
+
+
+@dataclass(frozen=True)
 class WorldConfig:
     """Complete reproducible ocean-world fixture."""
 
@@ -155,6 +180,7 @@ class WorldConfig:
     penny: PennyEvent = field(default_factory=lambda: PennyEvent(50.0, 50.0))
     schedule: DeploySchedule = field(default_factory=DeploySchedule)
     episode: Episode = field(default_factory=Episode)
+    agents: AgentConfig = field(default_factory=AgentConfig)
     description: str = ""
 
     def __post_init__(self) -> None:
@@ -185,6 +211,7 @@ def world_config_from_dict(data: Dict[str, Any]) -> WorldConfig:
     else:
         schedule = DeploySchedule(**schedule_raw)
     episode = Episode(**data.get("episode", {}))
+    agents = AgentConfig(**data.get("agents", {}))
     return WorldConfig(
         name=data["name"],
         domain=domain,
@@ -194,6 +221,7 @@ def world_config_from_dict(data: Dict[str, Any]) -> WorldConfig:
         penny=penny,
         schedule=schedule,
         episode=episode,
+        agents=agents,
         description=data.get("description", ""),
     )
 

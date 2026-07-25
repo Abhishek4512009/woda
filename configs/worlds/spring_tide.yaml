@@ -95,3 +95,10 @@ episode:
   t_max: 150.0
   epsilon: 1.0
   seed: 7
+
+agents:
+  n: 16
+  d_min: 1.5
+  nu_ref: 1.0e-6
+  boundaries: clamp
+  max_swim: 1.2

@@ -1,4 +1,4 @@
-# Physics notes (Phase 0–1)
+# Physics notes
 
 ## Units
 
@@ -27,7 +27,33 @@ The penny is a passive tracer:
 dx/dt = u_tide(x, y, t) + √(2 D) ξ_t     # D = penny.diffusion (often 0)
 ```
 
-Boundaries clamp the penny to the domain box (no-flux coast).
+## Suit abstraction (agents)
+
+SwarmOpt is **not** modified. It remains the optimizer (“brain”). Each particle’s intent is executed by a WODA **suit**: a kinematic body in the ocean that feels tides, viscosity, separation, and boundaries.
+
+```text
+SwarmOpt  →  proposes control u_ctrl (intent)
+Suit      →  u_swim = u_ctrl · (ν_ref / (ν_ref + ν))
+Ocean     →  dx/dt = u_tide + u_swim
+Then      →  apply boundaries, then soft d_min projection
+Cost      →  distance(suit, penny)  (+ optional separation penalty)
+```
+
+| Layer | Role |
+|-------|------|
+| SwarmOpt | Chooses intent; updates pbest / gbest from reported cost |
+| Suit | Body: drag ∝ ν scales how much intent becomes motion |
+| Ocean | World: tide field + viscosity map |
+
+Same `u_ctrl` in syrup yields less progress than in open water. That heterogeneity is the point of the benchmark.
+
+### Separation
+
+**Soft projection after update:** if two suits are closer than `d_min`, push them apart along the separation axis. Count violations for secondary metrics.
+
+### Boundaries
+
+Configurable per world: `clamp` (default), `wrap`, or `no_flux` (reflect / zero normal component at the edge).
 
 ## Spatial patterns Aᵢ
 
@@ -38,11 +64,10 @@ Boundaries clamp the penny to the domain box (no-flux coast).
 | `shear_y` | `(0, amplitude · x_norm)` |
 | `gyre` | counterclockwise `amplitude · (-y_c, x_c)` in centered coords |
 
-## Sensing / agents (deferred)
+## Sensing / deploy
 
-- **Penny visibility (Phase 0 default):** fully known to the objective once dropped.
-- **Separation `d_min`:** Phase 2 (soft projection after update).
-- **Deploy waves:** Phase 3 (naive particles; no inherited neighborhood bests yet).
+- **Penny visibility (v0):** fully known to the objective once dropped.
+- **Deploy waves (Phase 3):** naive suits; no inherited neighborhood bests yet.
 
 ## Reference tide check
 

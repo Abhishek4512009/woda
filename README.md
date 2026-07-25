@@ -64,6 +64,8 @@ Scoring
 Design goals, phases, benchmark protocol, and open questions: [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md).  
 Physics notes: [docs/physics.md](docs/physics.md).
 
+WODA is a **downstream consumer** of SwarmOpt—not a fork. Agents wear a **suit**: SwarmOpt chooses intent; the suit + ocean enact motion. See [docs/physics.md](docs/physics.md).
+
 ---
 
 ## Development setup
@@ -89,6 +91,6 @@ Contribution guidelines: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
 
-**Phase 0–1 implemented** — world YAML schema, kinematic 8-moon tide field, viscosity zones, penny advection, sample runner, and analytic regression tests. SwarmOpt adapter and benchmark harness are next (Phases 2–4).
+**Phase 0–2 implemented** — ocean sim plus agent **suits** (tide + drag ∝ ν, `d_min`, boundaries). SwarmOpt adapter and benchmark harness are next (Phases 3–4).
 
-Next step: Phase 2 agent physics (`d_min`, drag ∝ ν) then Phase 3 SwarmOpt bridge. See the [development plan](docs/DEVELOPMENT_PLAN.md).
+Next step: Phase 3 SwarmOpt bridge (suit adapter). See the [development plan](docs/DEVELOPMENT_PLAN.md).

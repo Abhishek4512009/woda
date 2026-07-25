@@ -68,11 +68,11 @@ See also [physics.md](physics.md) for locked v0 units and spatial patterns.
 - [x] Passive tracer: “penny” advection + diffusion optional
 - [x] Visualization hooks (field snapshots, tide phase dial)
 
-### Phase 2 — Agent physics
-- [ ] Point-mass or kinematic swimmers with drag ∝ ν_local
-- [ ] Tide advection added to control input
-- [ ] Hard or soft **minimum separation** `d_min` between agents
-- [ ] Boundary conditions (coast, no-flux, wrap—configurable)
+### Phase 2 — Agent physics (suits)
+- [x] Point-mass or kinematic swimmers with drag ∝ ν_local
+- [x] Tide advection added to control input
+- [x] Soft **minimum separation** `d_min` between agents
+- [x] Boundary conditions (coast, no-flux, wrap—configurable)
 
 ### Phase 3 — SwarmOpt bridge
 - [ ] Adapter: SwarmOpt particle ↔ WODA agent state
@@ -127,7 +127,9 @@ woda/
 | Particle crowding allowed | Optional `d_min` separation |
 | Epochs = generations | Continuous or hybrid time; arbitrary swarm injection |
 
-WODA is a **downstream consumer** of SwarmOpt—not a fork. The adapter layer should stay thin so new PSO variants in SwarmOpt automatically become WODA candidates.
+WODA is a **downstream consumer** of SwarmOpt—not a fork. Agents wear a **suit**: SwarmOpt still chooses intent; the suit + ocean decide actual motion (tides, drag ∝ ν, boundaries, `d_min`). The adapter stays thin so new PSO variants in SwarmOpt automatically become WODA candidates.
+
+See [physics.md](physics.md) § Suit abstraction.
 
 ---
 
