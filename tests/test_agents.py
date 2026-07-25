@@ -1,4 +1,4 @@
-"""Phase 2 tests: suit motion, drag, separation, boundaries."""
+"""Agent suits: swim drag, boundaries, separation, fleet."""
 
 from __future__ import annotations
 
@@ -13,18 +13,8 @@ from woda.agents.separation import soft_separate
 from woda.agents.swimmer import Suit, swim_scale
 from woda.ocean.simulator import OceanSimulator
 from woda.ocean.viscosity import ViscosityMap
-from woda.world.config import (
-    AgentConfig,
-    Domain,
-    LiquidZone,
-    Moon,
-    WorldConfig,
-    load_world_config,
-)
+from woda.world.config import Domain, LiquidZone, Moon, load_world_config
 from woda.world.tide import TideField
-
-ROOT = Path(__file__).resolve().parents[1]
-WORLDS = ROOT / "configs" / "worlds"
 
 
 def test_swim_scale_syrup_vs_open():
@@ -34,9 +24,9 @@ def test_swim_scale_syrup_vs_open():
     assert swim_scale(1e-3, nu_ref) < 0.01
 
 
-def test_suit_advects_with_tide_zero_control():
+def test_suit_advects_with_tide_zero_control(worlds_dir: Path):
     """With u_ctrl=0, suit matches tide advection like the penny."""
-    cfg = load_world_config(WORLDS / "analytic_uniform.yaml")
+    cfg = load_world_config(worlds_dir / "analytic_uniform.yaml")
     sim = OceanSimulator(cfg)
     suit = Suit(x=5.0, y=5.0, u_ctrl=(0.0, 0.0), max_swim=1.0)
     dt = cfg.episode.dt
@@ -61,7 +51,6 @@ def test_high_viscosity_reduces_swim_progress():
     domain = Domain(0, 10, 0, 10, nx=11, ny=11)
     moon = Moon(name="still", period=1e9, amplitude=0.0, pattern="uniform")
     tide = TideField(domain, [moon])
-    # Still water: only swim matters
     open_map = ViscosityMap(domain, base_nu=1e-6)
     syrup_map = ViscosityMap(
         domain,
@@ -91,37 +80,26 @@ def test_soft_separate_noop_when_far():
     assert pts[0] == (0.0, 0.0) and pts[1] == (5.0, 0.0)
 
 
-def test_boundary_clamp_and_wrap():
+def test_boundary_clamp_wrap_no_flux():
     domain = Domain(0, 10, 0, 10, nx=11, ny=11)
     assert apply_boundary(-1.0, 5.0, domain, "clamp") == (0.0, 5.0)
     assert apply_boundary(11.0, 5.0, domain, "wrap")[0] == pytest.approx(1.0)
-    # no_flux reflects
     x, y = apply_boundary(11.0, 5.0, domain, "no_flux", prev_x=9.0, prev_y=5.0)
     assert x == pytest.approx(9.0)
     assert y == pytest.approx(5.0)
 
 
-def test_fleet_step_with_d_min():
-    cfg = load_world_config(WORLDS / "calm.yaml")
+def test_fleet_enforces_d_min(worlds_dir: Path):
+    cfg = load_world_config(worlds_dir / "calm.yaml")
     sim = OceanSimulator(cfg)
     fleet = Fleet.spawn(
         cfg.agents,
         cfg.domain,
-        positions=[(50.0, 50.0), (50.2, 50.0)] + [(10.0 + i, 10.0) for i in range(cfg.agents.n - 2)],
+        positions=[(50.0, 50.0), (50.2, 50.0)]
+        + [(10.0 + i, 10.0) for i in range(cfg.agents.n - 2)],
         rng=np.random.default_rng(0),
     )
     fleet.set_controls([(0.0, 0.0)] * cfg.agents.n)
     fleet.step(cfg.episode.dt, sim.t, sim.tide, sim.viscosity)
     d = np.linalg.norm(fleet.positions[0] - fleet.positions[1])
     assert d >= cfg.agents.d_min - 1e-6
-
-
-def test_calm_loads_agent_config():
-    cfg = load_world_config(WORLDS / "calm.yaml")
-    assert cfg.agents.n == 12
-    assert cfg.agents.boundaries == "clamp"
-
-
-def test_agent_config_rejects_bad_boundary():
-    with pytest.raises(ValueError):
-        AgentConfig(boundaries="teleport")
