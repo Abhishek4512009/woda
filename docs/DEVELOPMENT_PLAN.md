@@ -2,6 +2,11 @@
 
 Roadmap, design goals, and open decisions for building out the World Ocean Dynamics Arena. For a short project overview, see the [README](../README.md). Physics units and equations live in [physics.md](physics.md).
 
+## Product direction
+
+**Near term:** research benchmark + local realtime viewer (suits seeking the penny under tides and viscosity).  
+**North star:** a published VR experience that teaches intuitions of **collective movement strategy**—coordination under flow, crowding, and heterogeneous conditions—drawn from how social species move together. Same headless sim; different clients (matplotlib today, headset later).
+
 ---
 
 ## Why this is hard (design goals)
@@ -75,16 +80,16 @@ See also [physics.md](physics.md) for locked v0 units and spatial patterns.
 - [x] Boundary conditions (coast, no-flux, wrap—configurable)
 
 ### Phase 3 — SwarmOpt bridge
-- [ ] Adapter: SwarmOpt particle ↔ WODA agent state
-- [ ] Objective: distance to penny (+ penalties for violations)
-- [ ] Episode driver: deploy waves on `𝒯`, run until `t_max` or convergence
+- [x] Adapter: SwarmOpt particle ↔ WODA agent state (velocity → suit intent)
+- [x] Objective: distance to penny (+ separation counted separately)
+- [x] Episode driver: run until `t_max` or time-to-ε recorded
 - [ ] Export traces compatible with SwarmOpt benchmark CSV style
+- [ ] Staggered deploy waves on `𝒯`
 
 ### Phase 4 — Benchmark harness
-- [ ] `run_suite.py` pattern (mirror `swarmopt/tests/benchmarks/`)
+- [x] `run_benchmark.py` snapshot suite (worlds × controllers × seeds → JSON)
 - [ ] Presets: `calm`, `spring_tide`, `viscous_maze`, `staggered_deploy`
-- [ ] Leaderboard: algorithm × world × metric tables
-
+- [ ] Leaderboard: algorithm × world × metric tables (stratified)
 ### Phase 5 — Experiments & paper trail
 - [ ] Ablation: with/without tides, with/without `d_min`, 1 vs 8 moons
 - [ ] Compare PSO variants (global, local, CPSO, diversity-aware)

@@ -25,13 +25,15 @@ SwarmOpt already excels at comparing algorithms on analytic landscapes (sphere, 
 
 **How do swarms perform when the “fitness landscape” is really a fluid environment—changing in space, time, and viscosity—and agents cannot crowd arbitrarily close together?**
 
+Underneath the benchmark is a teaching goal: build **intuition for collective movement strategy**—the kinds of coordination our species (and other social animals) use under currents, crowding, and uneven ground—by *feeling* them in a world you can watch and, later, inhabit in VR.
+
 We throw a **penny** into the ocean. The penny is the global attractor: minimum “cost” is proximity to its true position (possibly unknown until sensed). The ocean is not uniform:
 
 - **Regions** differ in liquid type and **kinematic viscosity** (and thus drag, diffusion, and effective swim speed).
 - **Tides** from **eight moons** superpose; flow fields shift on periods we can compute from orbital parameters.
 - **Swarms** are launched after **arbitrary intervals**—some agents may enter during calm water, others into a rip current.
 
-The benchmark is not a single best cost at epoch 500, but **which swarm designs reach the penny fastest** (and how reliably) across tide phases, viscosities, and separation rules.
+The research metric is **which swarm designs reach the penny fastest** (and how reliably). The product arc is the same physics as a **playable / VR experience**: players or algorithms wear suits in the fluid world and learn why spread, timing, and local conditions beat blind clumping.
 
 This is deliberately challenging for swarms that assume:
 
@@ -73,14 +75,36 @@ WODA is a **downstream consumer** of SwarmOpt—not a fork. Agents wear a **suit
 **Local path:** `~/code/woda`  
 **Git remote:** https://github.com/SioKCronin/woda  
 
-See [docs/SETUP.md](docs/SETUP.md) for environment notes.  
-**Dependency (expected):** `swarmopt` (editable install from `~/code/swarmopt` during co-development).
+### Run the realtime simulator
+
+From the repo root (creates `.venv`, installs WODA, opens the viewer):
 
 ```bash
+./start
+```
+
+Optional world / flags:
+
+```bash
+./start configs/worlds/calm.yaml
+./start configs/worlds/spring_tide.yaml --realtime 3 --gain 1.5
+```
+
+Keys: **p** / **space** pause, **r** restart, **q** quit.
+
+`No module named woda` means the package isn’t installed in your current Python — use `./start` (or `pip install -e ".[viz]"` inside an activated venv) instead of calling `python scripts/run_realtime.py` alone.
+
+### Dev install & tests
+
+See [docs/SETUP.md](docs/SETUP.md). Short version:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest -q
-python scripts/run_sample_world.py --world configs/worlds/calm.yaml
 ```
+
+**Dependency (expected later):** `swarmopt` via `pip install -e ../swarmopt`.
 
 ## License & contributing
 
@@ -91,6 +115,10 @@ Contribution guidelines: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
 
-**Phase 0–2 implemented** — ocean sim plus agent **suits** (tide + drag ∝ ν, `d_min`, boundaries). SwarmOpt adapter and benchmark harness are next (Phases 3–4).
+**Phase 0–3 underway** — ocean + suits + thin SwarmOpt adapter + benchmark snapshots (`scripts/run_benchmark.py`). See [docs/benchmark-protocol.md](docs/benchmark-protocol.md).
 
-Next step: Phase 3 SwarmOpt bridge (suit adapter). See the [development plan](docs/DEVELOPMENT_PLAN.md).
+```bash
+python scripts/run_benchmark.py --t-max 25 --seeds 0,1,2
+```
+
+Next step: tighten SwarmOpt→suit coupling and Phase 4 leaderboard polish. See the [development plan](docs/DEVELOPMENT_PLAN.md).

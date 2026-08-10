@@ -103,3 +103,27 @@ def test_fleet_enforces_d_min(worlds_dir: Path):
     fleet.step(cfg.episode.dt, sim.t, sim.tide, sim.viscosity)
     d = np.linalg.norm(fleet.positions[0] - fleet.positions[1])
     assert d >= cfg.agents.d_min - 1e-6
+
+
+def test_seek_penny_controls_point_toward_target(worlds_dir: Path):
+    from woda.agents.controllers import seek_penny_controls
+    from woda.ocean.simulator import PennyState
+    from woda.viz.realtime import RealtimeEpisode
+
+    cfg = load_world_config(worlds_dir / "calm.yaml")
+    sim = OceanSimulator(cfg)
+    fleet = Fleet.spawn(
+        cfg.agents,
+        cfg.domain,
+        positions=[(0.0, 0.0)] + [(5.0 + i, 5.0) for i in range(cfg.agents.n - 1)],
+        rng=np.random.default_rng(1),
+    )
+    penny = PennyState(x=10.0, y=0.0, active=True)
+    ctrls = seek_penny_controls(fleet, penny, gain=1.0)
+    assert ctrls[0][0] == pytest.approx(1.0)
+    assert ctrls[0][1] == pytest.approx(0.0)
+
+    episode = RealtimeEpisode(sim=sim, fleet=fleet)
+    state = episode.step()
+    assert state.t > 0
+    assert state.suit_xy.shape == (cfg.agents.n, 2)

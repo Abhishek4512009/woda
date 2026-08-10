@@ -56,12 +56,12 @@ def plot_ocean_frame(
         ax.scatter(
             [sim.penny.x],
             [sim.penny.y],
-            c="#c45c26",
-            s=80,
+            c="#ef4444",
+            s=100,
             zorder=5,
             label="penny",
             edgecolors="white",
-            linewidths=0.8,
+            linewidths=1.0,
         )
         ax.legend(loc="upper right")
 
@@ -105,8 +105,8 @@ def plot_penny_track(
     fig.colorbar(mesh, ax=ax, label="ν (m²/s)")
     ax.plot(xs, ys, color="#1a3a4a", lw=1.4, label="penny path")
     ax.scatter([xs[0]], [ys[0]], c="#2a6f6f", s=50, zorder=5, label="drop")
-    ax.scatter([xs[-1]], [ys[-1]], c="#c45c26", s=70, zorder=5, label="end")
-    ax.set_aspect("equal")
+    ax.scatter([xs[-1]], [ys[-1]], c="#ef4444", s=90, zorder=5, label="end",
+               edgecolors="white", linewidths=0.8)    ax.set_aspect("equal")
     ax.set_xlabel("x (m)")
     ax.set_ylabel("y (m)")
     ax.set_title(f"{sim.config.name}  ·  track 0→{times[-1]:.1f} s")
