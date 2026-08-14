@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "World Ocean Dynamics Arena — fluid-environment benchmark for SwarmOpt"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE.md"]
 authors = [{ name = "Siobhan K Cronin", email = "siobhankcronin@gmail.com" }]
 keywords = [
     "swarm optimization",
@@ -17,6 +18,16 @@ keywords = [
     "particle swarm",
     "multi-agent",
 ]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "numpy>=1.19.0",
     "PyYAML>=5.4",
@@ -24,17 +35,22 @@ dependencies = [
 
 [project.optional-dependencies]
 viz = ["matplotlib>=3.3.0"]
-dev = ["pytest>=7.0", "matplotlib>=3.3.0"]
-swarm = []  # install sibling: pip install -e ../swarmopt
+dev = ["pytest>=7.0", "matplotlib>=3.3.0", "build>=1.0", "twine>=4.0"]
+swarm = []  # install separately: pip install swarmopt (when published) or -e ../swarmopt
 all = ["matplotlib>=3.3.0", "pytest>=7.0"]
 
 [project.urls]
 Homepage = "https://github.com/SioKCronin/woda"
 Source = "https://github.com/SioKCronin/woda"
+Issues = "https://github.com/SioKCronin/woda/issues"
+Documentation = "https://github.com/SioKCronin/woda#readme"
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["woda*"]
+
+[tool.setuptools.package-data]
+woda = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

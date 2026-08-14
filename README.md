@@ -70,6 +70,18 @@ WODA is a **downstream consumer** of SwarmOpt—not a fork. Agents wear a **suit
 
 ---
 
+## Install
+
+```bash
+pip install woda
+# optional realtime viewer deps:
+pip install "woda[viz]"
+```
+
+From a git checkout (editable): `pip install -e ".[dev]"` — see [docs/SETUP.md](docs/SETUP.md).
+
+---
+
 ## Development setup
 
 **Local path:** `~/code/woda`  
