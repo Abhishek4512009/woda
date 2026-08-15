@@ -73,3 +73,12 @@ def test_spring_tide_penny_track_finite(worlds_dir: Path):
     times, xs, ys = sim.run_penny_track(t_max=5.0)
     assert len(times) > 10
     assert np.isfinite(xs).all() and np.isfinite(ys).all()
+
+
+def test_calm_one_moon_penny_track_stays_finite(worlds_dir: Path):
+    cfg = load_world_config(worlds_dir / "calm_one_moon.yaml")
+    sim = OceanSimulator(cfg)
+    times, xs, ys = sim.run_penny_track(t_max=10.0)
+    assert len(times) > 1
+    assert np.isfinite(xs).all()
+    assert np.isfinite(ys).all()

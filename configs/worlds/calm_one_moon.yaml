@@ -1,0 +1,47 @@
+# Calm one-moon ablation — single weak uniform tide for forcing-complexity comparison.
+# Phase 5 ablation: 1 vs 8 moons (DEVELOPMENT_PLAN).
+
+name: calm_one_moon
+description: Homogeneous ν with one weak moon (m1); penny near center.
+
+domain:
+  x_min: 0.0
+  x_max: 100.0
+  y_min: 0.0
+  y_max: 100.0
+  nx: 65
+  ny: 65
+
+base_nu: 1.0e-6
+
+moons:
+  - name: m1
+    period: 50.0
+    phase: 0.0
+    amplitude: 0.15
+    pattern: uniform
+    ux: 1.0
+    uy: 0.0
+zones: []
+
+penny:
+  x: 50.0
+  y: 50.0
+  t_drop: 0.0
+  diffusion: 0.0
+
+schedule:
+  times: [0.0]
+
+episode:
+  dt: 0.1
+  t_max: 100.0
+  epsilon: 1.0
+  seed: 42
+
+agents:
+  n: 12
+  d_min: 1.0
+  nu_ref: 1.0e-6
+  boundaries: clamp
+  max_swim: 1.0

@@ -37,6 +37,7 @@ Regenerate locally with `python scripts/run_leaderboard.py --include-baseline`, 
 
 ## Notes
 
+- New ablation preset: `calm_one_moon` — same calm world with exactly one moon (m1) for 1-vs-8 forcing-complexity comparison; not yet on the leaderboard.
 - Greedy `seek_penny` still leads — expected while the SwarmOpt→suit coupling is thin (PSO velocity as swim intent).
 - On `calm`, **unified** beats **local** on time-to-ε among SwarmOpt variants that succeed.
 - `spring_tide` remains hard for all SwarmOpt presets at this horizon.

@@ -71,3 +71,12 @@ def test_world_rejects_empty_moons():
 def test_agent_config_rejects_bad_boundary():
     with pytest.raises(ValueError):
         AgentConfig(boundaries="teleport")
+
+
+def test_load_calm_one_moon(worlds_dir: Path):
+    cfg = load_world_config(worlds_dir / "calm_one_moon.yaml")
+    assert cfg.name == "calm_one_moon"
+    assert len(cfg.moons) == 1
+    assert cfg.moons[0].name == "m1"
+    assert cfg.domain.x_max == 100.0
+    assert cfg.agents.n == 12
