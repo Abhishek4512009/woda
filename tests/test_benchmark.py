@@ -44,3 +44,26 @@ def test_suite_snapshot_roundtrip(worlds_dir: Path, tmp_path: Path):
     board = summary.leaderboard()
     assert len(board) == 1
     assert board[0]["controller"] == "seek_penny"
+
+
+def test_export_trace_writes_swarmopt_style_csv(tmp_path, worlds_dir):
+    from woda.agents.controllers import seek_penny_controls
+    from woda.benchmark.episode import EpisodeResult  # noqa: F401  (ensure importable)
+    from woda.benchmark.trace import CSV_COLUMNS, trace_episode, write_episode_csv
+    from woda.world.config import load_world_config
+
+    cfg = load_world_config(worlds_dir / "calm.yaml")
+    rows = trace_episode(
+        cfg,
+        lambda fleet, config: seek_penny_controls,
+        controller_name="seek_penny",
+        t_max=2.0,
+        every=5,
+    )
+    out = tmp_path / "trace.csv"
+    write_episode_csv(out, rows)
+
+    header = out.read_text().splitlines()
+    assert header[0] == ",".join(CSV_COLUMNS)
+    assert len(header) > 1  # header + at least one data row
+    assert rows[-1]["world"] == "calm"

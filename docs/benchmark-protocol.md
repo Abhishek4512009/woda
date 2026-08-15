@@ -44,3 +44,17 @@ python scripts/run_leaderboard.py --include-baseline --t-max 40
 4. `t_max` printed in the snapshot  
 
 Stratified tide-phase / viscosity leaderboards are planned (Phase 4); v0 snapshots are flat world × controller × seed.
+
+## Episode trace export (SwarmOpt-style CSV)
+
+One seek_penny episode can be exported as a per-timestep CSV with columns
+`t, best_distance, mean_distance, violations, controller, world, seed`:
+
+```bash
+python scripts/export_trace.py --world configs/worlds/calm.yaml --every 5
+# -> artifacts/traces/calm_seek_penny_<seed>.csv
+```
+
+Traces are written by `woda/benchmark/trace.py:write_episode_csv` and are
+SwarmOpt-benchmark-CSV compatible. `artifacts/` is gitignored, so generated
+CSVs are local outputs, not checked in.
