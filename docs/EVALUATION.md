@@ -37,6 +37,7 @@ Regenerate locally with `python scripts/run_leaderboard.py --include-baseline`, 
 
 ## Notes
 
+- New world preset available: `staggered_deploy` (calm physics with staggered injection times 0, 5, 12.5, 30, 55 s) — not yet on the leaderboard.
 - Greedy `seek_penny` still leads — expected while the SwarmOpt→suit coupling is thin (PSO velocity as swim intent).
 - On `calm`, **unified** beats **local** on time-to-ε among SwarmOpt variants that succeed.
 - `spring_tide` remains hard for all SwarmOpt presets at this horizon.

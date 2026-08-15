@@ -1,0 +1,87 @@
+# Staggered deploy world — same calm physics, multi-time injection schedule.
+# Stresses arbitrary swarm injection times (DEVELOPMENT_PLAN Phase 4).
+
+name: staggered_deploy
+description: Calm overlay with staggered injection times 0, 5, 12.5, 30, 55.
+
+domain:
+  x_min: 0.0
+  x_max: 100.0
+  y_min: 0.0
+  y_max: 100.0
+  nx: 65
+  ny: 65
+
+base_nu: 1.0e-6
+
+moons:
+  - name: m1
+    period: 50.0
+    phase: 0.0
+    amplitude: 0.15
+    pattern: uniform
+    ux: 1.0
+    uy: 0.0
+  - name: m2
+    period: 61.0
+    phase: 0.4
+    amplitude: 0.12
+    pattern: uniform
+    ux: 0.0
+    uy: 1.0
+  - name: m3
+    period: 73.0
+    phase: 1.1
+    amplitude: 0.10
+    pattern: shear_x
+  - name: m4
+    period: 89.0
+    phase: 2.0
+    amplitude: 0.08
+    pattern: shear_y
+  - name: m5
+    period: 97.0
+    phase: 0.7
+    amplitude: 0.10
+    pattern: gyre
+  - name: m6
+    period: 113.0
+    phase: 2.5
+    amplitude: 0.07
+    pattern: uniform
+    ux: 0.7
+    uy: 0.7
+  - name: m7
+    period: 127.0
+    phase: 3.2
+    amplitude: 0.06
+    pattern: shear_x
+  - name: m8
+    period: 149.0
+    phase: 4.0
+    amplitude: 0.05
+    pattern: gyre
+
+zones: []
+
+penny:
+  x: 50.0
+  y: 50.0
+  t_drop: 0.0
+  diffusion: 0.0
+
+schedule:
+  times: [0.0, 5.0, 12.5, 30.0, 55.0]
+
+episode:
+  dt: 0.1
+  t_max: 100.0
+  epsilon: 1.0
+  seed: 42
+
+agents:
+  n: 12
+  d_min: 1.0
+  nu_ref: 1.0e-6
+  boundaries: clamp
+  max_swim: 1.0

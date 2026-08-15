@@ -71,3 +71,12 @@ def test_world_rejects_empty_moons():
 def test_agent_config_rejects_bad_boundary():
     with pytest.raises(ValueError):
         AgentConfig(boundaries="teleport")
+
+
+def test_load_staggered_deploy_world(worlds_dir: Path):
+    cfg = load_world_config(worlds_dir / "staggered_deploy.yaml")
+    assert cfg.name == "staggered_deploy"
+    assert len(cfg.moons) == 8
+    assert len(cfg.schedule.times) >= 3
+    assert 0.0 <= cfg.penny.x <= cfg.domain.x_max
+    assert 0.0 <= cfg.penny.y <= cfg.domain.y_max
