@@ -13,6 +13,7 @@ import argparse
 import json
 from pathlib import Path
 
+from woda.benchmark.leaderboard import write_leaderboard_artifacts
 from woda.benchmark.suite import default_controllers, run_suite, save_snapshot
 from woda.swarm.adapter import swarmopt_available
 
@@ -82,9 +83,11 @@ def main() -> None:
         t_max=args.t_max,
     )
     path = save_snapshot(summary, args.out_dir)
+    board_paths = write_leaderboard_artifacts(summary, args.out_dir)
 
     print(f"\nWrote {path}")
     print(f"Also   {args.out_dir / 'latest.json'}")
+    print(f"Board  {board_paths['markdown']}")
     print("\nLeaderboard (median time-to-ε, lower is better):")
     for row in summary.leaderboard():
         tte = row["median_time_to_eps"]
@@ -95,7 +98,8 @@ def main() -> None:
             f"median_tτε={tte_s:8}  "
             f"mean_best={row['mean_final_best_distance']:.2f}m"
         )
-    print("\nPrimary metric: median time-to-ε across seeds (see docs/DEVELOPMENT_PLAN.md).")
+    print("\nPrimary metric: median time-to-ε across seeds (see docs/benchmark-protocol.md).")
+    print(f"Ranked SwarmOpt table: {board_paths['markdown']}")
 
 
 if __name__ == "__main__":

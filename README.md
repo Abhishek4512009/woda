@@ -70,6 +70,40 @@ WODA is a **downstream consumer** of SwarmOpt—not a fork. Agents wear a **suit
 
 ---
 
+## EVALUACIÓN
+
+Static SwarmOpt × WODA leaderboard (snapshot `20260815T162955Z`).  
+Protocol: worlds `calm` + `spring_tide`, seeds `0,1,2`, `t_max=40s`, ε=`1.0m`.  
+**Primary:** median time-to-ε (lower better). **Rank:** success ↓, time-to-ε ↑, mean best distance ↑.
+
+Full write-up: [docs/EVALUACION.md](docs/EVALUACION.md).
+
+### SwarmOpt leaderboard
+
+| Rank | World | Controller | Success | Median time-to-ε | Mean best (m) | Runs |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | calm | `swarmopt_unified` | 33% | 23.50s | 4.71 | 3 |
+| 2 | calm | `swarmopt_local` | 33% | 29.90s | 4.28 | 3 |
+| 3 | calm | `swarmopt_global` | 0% | fail | 3.49 | 3 |
+| 4 | spring_tide | `swarmopt_global` | 0% | fail | 5.02 | 3 |
+| 5 | spring_tide | `swarmopt_unified` | 0% | fail | 5.04 | 3 |
+| 6 | spring_tide | `swarmopt_local` | 0% | fail | 5.04 | 3 |
+
+### Baseline (`seek_penny`)
+
+| World | Success | Median time-to-ε | Mean best (m) |
+| --- | ---: | ---: | ---: |
+| calm | 100% | 20.90s | 0.18 |
+| spring_tide | 67% | 38.45s | 1.02 |
+
+Refresh locally (does not auto-edit this README):
+
+```bash
+python scripts/run_leaderboard.py --include-baseline --t-max 40 --seeds 0,1,2
+```
+
+---
+
 ## Install
 
 ```bash
@@ -131,6 +165,7 @@ Contribution guidelines: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
 python scripts/run_benchmark.py --t-max 25 --seeds 0,1,2
+python scripts/run_leaderboard.py --include-baseline --t-max 40
 ```
 
 Next step: tighten SwarmOpt→suit coupling and Phase 4 leaderboard polish. See the [development plan](docs/DEVELOPMENT_PLAN.md).

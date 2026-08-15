@@ -75,6 +75,8 @@ Primary metric: **median time-to-ε** (see [benchmark-protocol.md](benchmark-pro
 source .venv/bin/activate
 pip install -e ../swarmopt
 python scripts/run_benchmark.py --t-max 25 --seeds 0,1,2
+# or SwarmOpt-focused ranked table:
+python scripts/run_leaderboard.py --include-baseline --t-max 40
 ```
 
-Results land in `artifacts/metrics/latest.json`. Re-run after SwarmOpt changes and compare to the previous `snapshot_*.json`.
+Results land in `artifacts/metrics/` (`latest.json`, `leaderboard.md`, `leaderboard.csv`). Re-run after SwarmOpt changes and compare to the previous `snapshot_*.json`.

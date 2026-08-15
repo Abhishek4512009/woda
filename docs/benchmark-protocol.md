@@ -23,12 +23,18 @@ python scripts/run_benchmark.py \
   --t-max 25
 ```
 
-Writes:
+Results:
 
 - `artifacts/metrics/snapshot_<UTC>.json` — full per-run results + leaderboard  
 - `artifacts/metrics/latest.json` — copy of the newest snapshot  
+- `artifacts/metrics/leaderboard.md` — ranked SwarmOpt table  
+- `artifacts/metrics/leaderboard.csv` — same ranks for spreadsheets  
 
-Controllers included when SwarmOpt is importable: `seek_penny`, `swarmopt_global`, `swarmopt_local`.
+SwarmOpt-only leaderboard (global / local / unified):
+
+```bash
+python scripts/run_leaderboard.py --include-baseline --t-max 40
+```
 
 ## Fixed protocol knobs
 

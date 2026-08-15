@@ -88,8 +88,9 @@ See also [physics.md](physics.md) for locked v0 units and spatial patterns.
 
 ### Phase 4 — Benchmark harness
 - [x] `run_benchmark.py` snapshot suite (worlds × controllers × seeds → JSON)
+- [x] Ranked SwarmOpt leaderboard (`leaderboard.md` / `.csv`, `run_leaderboard.py`)
 - [ ] Presets: `calm`, `spring_tide`, `viscous_maze`, `staggered_deploy`
-- [ ] Leaderboard: algorithm × world × metric tables (stratified)
+- [ ] Leaderboard stratified by tide phase / spawn viscosity
 ### Phase 5 — Experiments & paper trail
 - [ ] Ablation: with/without tides, with/without `d_min`, 1 vs 8 moons
 - [ ] Compare PSO variants (global, local, CPSO, diversity-aware)

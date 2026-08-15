@@ -39,9 +39,18 @@ def default_controllers() -> Dict[str, Callable]:
         "seek_penny": _seek_factory(1.0),
     }
     if swarmopt_available():
-        ctrls["swarmopt_global"] = _swarmopt_factory("global")
-        ctrls["swarmopt_local"] = _swarmopt_factory("local")
+        for algo in ("global", "local", "unified"):
+            ctrls[f"swarmopt_{algo}"] = _swarmopt_factory(algo)
     return ctrls
+
+
+def swarmopt_controllers() -> Dict[str, Callable]:
+    """SwarmOpt-only factories (empty if SwarmOpt is not installed)."""
+    return {
+        k: v
+        for k, v in default_controllers().items()
+        if k.startswith("swarmopt_")
+    }
 
 
 def run_suite(
