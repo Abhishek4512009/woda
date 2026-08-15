@@ -96,7 +96,7 @@ Full write-up: [docs/EVALUATION.md](docs/EVALUATION.md).
 | calm | 100% | 20.90s | 0.18 |
 | spring_tide | 67% | 38.45s | 1.02 |
 
-Refresh locally (does not auto-edit this README):
+Refresh locally (does not auto-edit this README) — full step-by-step in [`docs/EVALUATION.md` § Refresh the static leaderboard](docs/EVALUATION.md#refresh-the-static-leaderboard):
 
 ```bash
 python scripts/run_leaderboard.py --include-baseline --t-max 40 --seeds 0,1,2

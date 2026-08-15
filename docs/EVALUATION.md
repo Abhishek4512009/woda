@@ -42,3 +42,41 @@ Regenerate locally with `python scripts/run_leaderboard.py --include-baseline`, 
 - `spring_tide` remains hard for all SwarmOpt presets at this horizon.
 
 See [benchmark-protocol.md](benchmark-protocol.md) for metric definitions.
+
+## Refresh the static leaderboard
+
+After any SwarmOpt change, regenerate the numbers locally and paste the new
+boards into this file (and the README § EVALUACIÓN) to publish them. The
+checked-in Markdown **is** the public board — nothing auto-updates it in CI.
+
+```bash
+# 1. (once) install a sibling swarmopt checkout for the SwarmOpt controllers
+pip install -e ../swarmopt
+
+# 2. run the fixed protocol: worlds calm+spring_tide, seeds 0,1,2, t_max 40s
+python scripts/run_leaderboard.py --include-baseline --t-max 40 --seeds 0,1,2
+```
+
+**Files produced** (under `artifacts/metrics/`, which is gitignored):
+
+- `snapshot_<UTC>.json` — full per-run results for the whole grid
+- `latest.json` — copy of the newest snapshot
+- `leaderboard.md` — ranked SwarmOpt-only table (paste into "SwarmOpt leaderboard")
+- `leaderboard.csv` — SwarmOpt-only ranks for spreadsheets
+- `leaderboard_full.md` / `leaderboard_full.csv` — full table including the
+  `seek_penny` baseline (paste the baseline rows into "Baseline (seek_penny)")
+
+**What to paste:**
+
+- Copy the ranked table from `artifacts/metrics/leaderboard.md` into the
+  `## SwarmOpt leaderboard` table above (and README § EVALUACIÓN).
+- Copy the `seek_penny` rows from `leaderboard_full.md` into the
+  `## Baseline (seek_penny)` table (and the README baseline table).
+- Update the `Snapshot` knob with the new `<UTC>` stamp from the snapshot file.
+
+> `artifacts/` is gitignored on purpose — the checked-in Markdown here is the
+> public, version-controlled board.
+
+See [benchmark-protocol.md](benchmark-protocol.md) for metric definitions and
+the [README § EVALUACIÓN "Refresh locally"](../README.md) blurb, which does not
+auto-edit the README.
