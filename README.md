@@ -70,13 +70,13 @@ WODA is a **downstream consumer** of SwarmOpt—not a fork. Agents wear a **suit
 
 ---
 
-## EVALUACIÓN
+## Evaluation
 
 Static SwarmOpt × WODA leaderboard (snapshot `20260815T162955Z`).  
 Protocol: worlds `calm` + `spring_tide`, seeds `0,1,2`, `t_max=40s`, ε=`1.0m`.  
 **Primary:** median time-to-ε (lower better). **Rank:** success ↓, time-to-ε ↑, mean best distance ↑.
 
-Full write-up: [docs/EVALUACION.md](docs/EVALUACION.md).
+Full write-up: [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ### SwarmOpt leaderboard
 

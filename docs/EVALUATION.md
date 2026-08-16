@@ -1,4 +1,4 @@
-# EVALUACIÓN
+# Evaluation
 
 Static SwarmOpt × WODA leaderboard (checked into the repo).  
 Regenerate locally with `python scripts/run_leaderboard.py --include-baseline`, then replace this table if you want to publish new numbers.
