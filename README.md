@@ -25,11 +25,11 @@ SwarmOpt already excels at comparing algorithms on analytic landscapes (sphere, 
 
 **How do swarms perform when the “fitness landscape” is really a fluid environment—changing in space, time, and viscosity—and agents cannot crowd arbitrarily close together?**
 
-Underneath the benchmark is a teaching goal: build **intuition for collective movement strategy**—the kinds of coordination our species (and other social animals) use under currents, crowding, and uneven ground—by *feeling* them in a world you can watch and, later, inhabit in VR.
+With the benchmark evaluations, we are looking to build **intuition for collective movement strategy**, the kinds of coordination our species (and other social animals) use under currents, crowding, and uneven ground. 
 
-We throw a **penny** into the ocean. The penny is the global attractor: minimum “cost” is proximity to its true position (possibly unknown until sensed). The ocean is not uniform:
+We throw a **penny** into the ocean. The penny is the global attractor.  Minimum “cost” is proximity to its true position. The ocean is not uniform:
 
-- **Regions** differ in liquid type and **kinematic viscosity** (and thus drag, diffusion, and effective swim speed).
+- **Regions** differ in liquid type and **kinematic viscosity**.
 - **Tides** from **eight moons** superpose; flow fields shift on periods we can compute from orbital parameters.
 - **Swarms** are launched after **arbitrary intervals**—some agents may enter during calm water, others into a rip current.
 
